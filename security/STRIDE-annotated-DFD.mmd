@@ -1,0 +1,40 @@
+---
+config:
+  theme: neutral
+---
+
+%% The diagram about the STRIDE-annotated Data Flow Diagram (DFD) of OWASP Juice Shop has been created with the Mermaid diagram previewer extension for Visual Studio Code. Mermaid.js is an open-source JavaScript library that turns plain, Markdown-like text into visual diagrams and charts. 
+
+flowchart TB
+subgraph External-Entities
+  User[E1 - User \n SR]
+  Admin[E2 - Administrator \n SR]
+  OAuth[E3 - Google OAuth \n SR]
+end
+subgraph CLIENT-TIER/WEB-BROWSER
+  Frontend[P1 - Frontend \n STRIDE]
+  Browser-Storage[D1 - Browser Storage \n TID]
+end
+subgraph SERVER-ENVIRONMENT/HOST-ENVIRONMENT
+  subgraph NODE.JS-PROCESS
+      Backend[P2 - Application Server \n STRIDE]
+        MarsDB[D3 - MarsDB \n TID]
+  end
+    SQLite[D2 - SQLite \n TID]
+    File-System[D4 - File-System - TRID*]
+end
+
+explanation1[*Repudiation where audit records are concerned.]
+explanation2[E = External Entities \n F = Flow \n P = Process \n D = Data Storage]
+
+
+User <--"F1 - User input - TID"---> Frontend
+Admin <--"F2 - Admin input" - TID--> Frontend
+OAuth <--"F3 - OAuth 2.0 - TID"-->Frontend
+Frontend <--"F4 - Read/Write - TID"-->Browser-Storage
+Frontend<--"F5 - REST API - TID"---->Backend
+Backend--"F6 - WebSocket - TID"-->Frontend
+
+Backend <--"F8 - NoSQL - TID"--> MarsDB
+Backend <--"F7 - SQL - TID"---> SQLite
+Backend <--"F9 - I/O - TID"---> File-System
