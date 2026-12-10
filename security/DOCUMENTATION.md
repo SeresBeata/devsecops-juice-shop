@@ -143,3 +143,16 @@ These records are to be interpreted based on the STRIDE-annotated-DFD diagram (s
     Primary affected elements: P2
     OWASP Top 10 - 2025: A01
     DREAD 8.0
+
+## References
+
+- https://owasp.org/projects/juice-shop
+- https://pwning.owasp-juice.shop/companion-guide/latest/introduction/architecture.html
+- https://top10.owasp.org/2025/
+- https://www.ibm.com/de-de/think/topics/devsecops
+- https://digital.ai/de/learn/devsecops-periodic-table/
+- https://learn.microsoft.com/de-de/azure/security/develop/threat-modeling-tool-threats#stride-model
+- https://learn.microsoft.com/de-de/windows-hardware/drivers/driversecurity/threat-modeling-for-drivers#the-dread-approach-to-threat-assessment
+- https://www.threatdragon.com/#/
+- https://www.vulnsy.com/blog/dread-risk-assessment-model
+- https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
