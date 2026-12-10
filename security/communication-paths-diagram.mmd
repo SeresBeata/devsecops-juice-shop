@@ -1,0 +1,42 @@
+---
+config:
+  theme: neutral
+---
+
+%% The diagram about the  communication paths between the layers of OWASP Juice Shop has been created with the Mermaid diagram previewer extension for Visual Studio Code. Mermaid.js is an open-source JavaScript library that turns plain, Markdown-like text into visual diagrams and charts. 
+
+flowchart LR
+    subgraph File-System
+      SQLite@{ img: "https://upload.wikimedia.org/wikipedia/commons/3/38/SQLite370.svg?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=original", pos: "b", h: 50, constraint: "on" }
+      Content-Folder@{ shape: docs, label: "Content Folder"}
+    end
+    subgraph Server
+      subgraph Node.js
+        Node@{ img: "https://miro.medium.com/1*1UBNwRFaslvqt_G3Njw3pg.jpeg", pos: "t", h: 90, constraint: "on" }
+        subgraph Sequelize.js&finale-rest
+        Sequelize@{ img: "https://google.github.io/sqlcommenter/images/sequelize-logo.png", pos: "t", h: 80, constraint: "on" }
+        finale-rest[finale-rest]
+        end
+        subgraph Express.js
+          Express@{ img: "https://redberries.ae/wp-content/uploads/2023/06/express-js.png", pos: "t", h: 40, constraint: "on" }
+        end
+          Mars[(MarsDB)]
+      end
+    end
+    subgraph Browser
+      subgraph Frontend
+        Angular@{ img: "https://dac.digital/wp-content/uploads/2023/05/angular-logo-1.png", label: "Angular", pos: "t", h: 100, constraint: "on" }
+        Material@{ img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK_rnZN5vW4qK4HoxHTkx898vnChiYHEJtERBjpX5_CR7v6VDfVoCM-MQ&s=10",label: "Material", pos: "t", h: 85, constraint: "on" }
+      end
+      OAuth2@{ img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1280px-Google_%22G%22_logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail", label: "OAuth2", pos: "b", h: 50, constraint: "on" } 
+    end
+    Frontend--"REST API"-->Express.js
+    Frontend<--"WeBSocket"-->Express.js
+    OAuth2 <-. login .->Frontend
+    
+    Express.js--"NoSQL"-->Mars
+    Express.js--"I/O"-->Content-Folder
+    Sequelize.js&finale-rest--"SQL"-->SQLite
+    Sequelize.js&finale-rest --"Dynamic API"-->SQLite
+    Express.js---Sequelize.js&finale-rest
+
